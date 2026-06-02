@@ -2,6 +2,12 @@
 
     services:
 
+      app:
+        build:
+          context: .
+        ports:
+          - 8000:8000
+
       prometheus:
         image: prom/prometheus:v3.1.0
         ports:
