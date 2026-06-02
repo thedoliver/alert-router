@@ -5,6 +5,8 @@
       app:
         build:
           context: .
+        env_file:
+          - .env
         ports:
           - 8000:8000
 
@@ -21,6 +23,8 @@
         ports:
           - 9093:9093
         restart: always
+        volumes:
+          - ./alertmanager:/etc/alertmanager
 
       cadvisor:
         image: gcr.io/cadvisor/cadvisor
